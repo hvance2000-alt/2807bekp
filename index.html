@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Past Tenses — Fill in the Blanks (B1-B2)</title>
+    <style>
+        :root {
+            --bg: #f7f5f0;
+            --card-bg: #ffffff;
+            --text: #2c2c2c;
+            --accent: #4a7c59;
+            --border: #d4cfc4;
+            --correct: #2d7a3f;
+            --incorrect: #b5343a;
+            --correct-bg: #e6f4e8;
+            --incorrect-bg: #fde8e8;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            --radius: 10px;
+            --show-answers-bg: #3f6b8c;
+            --show-answers-hover: #345a75;
+            --transition: 0.2s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 40px 36px 32px;
+            margin: 20px 0;
+        }
+
+        h1 {
+            font-size: 1.9em;
+            color: #3b5c3f;
+            text-align: center;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.05em;
+            color: #6b6b6b;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .instructions {
+            background: #fafaf7;
+            border-left: 4px solid var(--accent);
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin-bottom: 28px;
+            font-size: 0.95em;
+            color: #4a4a4a;
+            line-height: 1.6;
+        }
+
+        .instructions strong {
+            color: var(--accent);
+        }
+
+        .sentence-block {
+            background: #fdfdfc;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            transition: var(--transition);
+        }
+
+        .sentence-block.correct-flash {
+            border-color: var(--correct);
+            background: var(--correct-bg);
+            transition: 0.35s ease;
+        }
+
+        .sentence-block.incorrect-flash {
+            border-color: var(--incorrect);
+            background: var(--incorrect-bg);
+            transition: 0.35s ease;
+        }
+
+        .sentence-number {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 0.85em;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .sentence-text {
+            font-size: 1.08em;
+            color: #333;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sentence-text .blank-wrapper {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        select {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 0.95em;
+            padding: 7px 32px 7px 12px;
+            border: 2px solid #c4bfb0;
+            border-radius: 6px;
+            background: #fffef9;
+            color: #3b3b3b;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 8L1 3h10z' fill='%236b6b6b'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            transition: var(--transition);
+            min-width: 180px;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.12);
+        }
+
+        select.correct-select {
+            border-color: var(--correct);
+            background: #f4faf6;
+        }
+
+        select.incorrect-select {
+            border-color: var(--incorrect);
+            background: #fef6f6;
+        }
+
+        .past-tense-reveal {
+            font-size: 0.85em;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 4px;
+            white-space: nowrap;
+            letter-spacing: 0.3px;
+            opacity: 0;
+            transform: translateX(-6px);
+            transition: 0.3s ease;
+            pointer-events: none;
+        }
+
+        .past-tense-reveal.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .past-tense-reveal.correct-reveal {
+            color: var(--correct);
+            background: #e0f0e4;
+        }
+
+        .past-tense-reveal.incorrect-reveal {
+            color: var(--incorrect);
+            background: #fde4e4;
+        }
+
+        .btn-check {
+            display: block;
+            margin: 28px auto 0;
+            padding: 13px 40px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1.1em;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.25s ease;
+            box-shadow: 0 3px 10px rgba(74, 124, 89, 0.25);
+        }
+
+        .btn-check:hover {
+            background: #3d6b4a;
+            box-shadow: 0 5px 16px rgba(74, 124, 89, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-show-answers {
+            display: block;
+            margin: 14px auto 0;
+            padding: 12px 36px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1.05em;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            background: var(--show-answers-bg);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.25s ease;
+            box-shadow: 0 3px 10px rgba(63, 107, 140, 0.3);
+        }
+
+        .btn-show-answers:hover {
+            background: var(--show-answers-hover);
+            box-shadow: 0 5px 16px rgba(63, 107, 140, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-reset {
+            display: block;
+            margin: 10px auto 0;
+            padding: 10px 28px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 0.9em;
+            background: transparent;
+            color: #6b6b6b;
+            border: 1.5px solid #c4bfb0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .btn-reset:hover {
+            background: #f5f3ee;
+            border-color: #a09a8c;
+            color: #4a4a4a;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.15em;
+            font-weight: 600;
+            margin-top: 16px;
+            min-height: 28px;
+            color: #3b5c3f;
+            letter-spacing: 0.3px;
+        }
+
+        .highlight-word {
+            background: #fef9e0;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-weight: 600;
+            color: #5c4a1f;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 24px 14px 20px;
+            }
+            .sentence-text {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            select {
+                min-width: 150px;
+                font-size: 0.9em;
+            }
+            h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌿 Past Tenses Practice</h1>
+        <p class="subtitle">B1–B2 Level · Past Simple, Past Continuous, Past Perfect</p>
+
+        <div class="instructions">
+            <strong>How it works:</strong> Each sentence has a blank with verbs in the <strong>infinitive</strong> form.
+            <br>① Choose the verb that <strong>fits the meaning</strong> of the sentence.
+            <br>② Mentally put it into the <strong>correct past tense</strong> (Past Simple, Past Continuous, or Past Perfect).
+            <br>③ Click <strong>"Check Answers"</strong> to see the required past tense and your score.
+            <br>④ Use <strong>"Show Correct Answers"</strong> to reveal all answers instantly.
+        </div>
+
+        <div id="sentences-container">
+            <!-- Sentences are generated by JavaScript -->
+        </div>
+
+        <button class="btn-check" onclick="checkAnswers()">✅ Check Answers</button>
+        <button class="btn-show-answers" onclick="showCorrectAnswers()">👁️ Show Correct Answers</button>
+        <button class="btn-reset" onclick="resetExercise()">🔄 Try Again</button>
+        <div class="score-display" id="scoreDisplay"></div>
+    </div>
+
+    <script>
+        // Sentence data with a mix of Past Simple, Past Continuous, and Past Perfect
+        const sentencesData = [
+            {
+                id: 1,
+                parts: [
+                    { type: 'text', content: 'While they were walking through the ' },
+                    { type: 'word', content: 'meadow' },
+                    { type: 'text', content: ', a ' },
+                    { type: 'word', content: 'thick' },
+                    { type: 'text', content: ' fog ' },
+                    { type: 'blank', correctInfinitive: 'surround', correctPast: 'was surrounding',
+                      options: ['surround', 'approach', 'avoid', 'develop', 'launch'] },
+                    { type: 'text', content: ' the large ' },
+                    { type: 'word', content: 'rock' },
+                    { type: 'text', content: ' near the ' },
+                    { type: 'word', content: 'waterfall' },
+                    { type: 'text', content: '.' }
+                ]
+            },
+            {
+                id: 2,
+                parts: [
+                    { type: 'text', content: 'The ' },
+                    { type: 'word', content: 'strict' },
+                    { type: 'text', content: ' teacher had a ' },
+                    { type: 'word', content: 'suspicious' },
+                    { type: 'text', content: ' ' },
+                    { type: 'word', content: 'expression' },
+                    { type: 'text', content: ' because she ' },
+                    { type: 'blank', correctInfinitive: 'find out', correctPast: 'had found out',
+                      options: ['find out', 'keep an eye on', 'mock', 'exploit', 'approach'] },
+                    { type: 'text', content: ' that the window had been broken ' },
+                    { type: 'word', content: 'on purpose' },
+                    { type: 'text', content: '.' }
+                ]
+            },
+            {
+                id: 3,
+                parts: [
+                    { type: 'text', content: 'The government ' },
+                    { type: 'blank', correctInfinitive: 'establish', correctPast: 'established',
+                      options: ['establish', 'launch', 'reduce', 'assist', 'receive'] },
+                    { type: 'text', content: ' a new ' },
+                    { type: 'word', content: 'policy' },
+                    { type: 'text', content: ' to ' },
+                    { type: 'word', content: 'preserve' },
+                    { type: 'text', content: ' the ' },
+                    { type: 'word', content: 'forest' },
+                    { type: 'text', content: '.' }
+                ]
+            },
+            {
+                id: 4,
+                parts: [
+                    { type: 'text', content: 'An ' },
+                    { type: 'word', content: 'esteemed' },
+                    { type: 'text', content: ' journalist ' },
+                    { type: 'blank', correctInfinitive: 'exploit', correctPast: 'was exploiting',
+                      options: ['exploit', 'mock', 'marginalize', 'develop', 'assist'] },
+                    { type: 'text', content: ' the scandal to ' },
+                    { type: 'word', content: 'glamorize' },
+                    { type: 'text', content: ' violence while the editor was watching.' }
+                ]
+            },
+            {
+                id: 5,
+                parts: [
+                    { type: 'text', content: 'The TV host ' },
+                    { type: 'blank', correctInfinitive: 'mock', correctPast: 'mocked',
+                      options: ['mock', 'exploit', 'launch', 'reduce', 'receive'] },
+                    { type: 'text', content: ' the guest and used ' },
+                    { type: 'word', content: 'superficial' },
+                    { type: 'text', content: ' comments to ' },
+                    { type: 'word', content: 'marginalize' },
+                    { type: 'text', content: ' her.' }
+                ]
+            },
+            {
+                id: 6,
+                parts: [
+                    { type: 'text', content: 'Despite the difficult ' },
+                    { type: 'word', content: 'circumstances' },
+                    { type: 'text', content: ' and harsh weather ' },
+                    { type: 'word', content: 'conditions' },
+                    { type: 'text', content: ', the volunteers ' },
+                    { type: 'blank', correctInfinitive: 'assist', correctPast: 'had assisted',
+                      options: ['assist', 'reduce', 'increase', 'avoid', 'approach'] },
+                    { type: 'text', content: ' the victims before the official rescue arrived.' }
+                ]
+            },
+            {
+                id: 7,
+                parts: [
+                    { type: 'text', content: 'The startup ' },
+                    { type: 'blank', correctInfinitive: 'launch', correctPast: 'launched',
+                      options: ['launch', 'establish', 'develop', 'receive', 'assist'] },
+                    { type: 'text', content: ' a campaign to ' },
+                    { type: 'word', content: 'reduce' },
+                    { type: 'text', content: ' waste and ' },
+                    { type: 'word', content: 'increase' },
+                    { type: 'text', content: ' recycling.' }
+                ]
+            },
+            {
+                id: 8,
+                parts: [
+                    { type: 'text', content: 'While the researcher ' },
+                    { type: 'blank', correctInfinitive: 'develop', correctPast: 'was developing',
+                      options: ['develop', 'launch', 'receive', 'surround', 'approach'] },
+                    { type: 'text', content: ' new software, her colleague ' },
+                    { type: 'word', content: 'kept an eye on' },
+                    { type: 'text', content: ' the equipment.' }
+                ]
+            },
+            {
+                id: 9,
+                parts: [
+                    { type: 'text', content: 'By the end of the month, the charity ' },
+                    { type: 'blank', correctInfinitive: 'receive', correctPast: 'had received',
+                      options: ['receive', 'launch', 'establish', 'develop', 'avoid'] },
+                    { type: 'text', content: ' generous donations from anonymous benefactors.' }
+                ]
+            },
+            {
+                id: 10,
+                parts: [
+                    { type: 'text', content: 'The experienced driver carefully ' },
+                    { type: 'blank', correctInfinitive: 'avoid', correctPast: 'avoided',
+                      options: ['avoid', 'approach', 'surround', 'find out', 'reduce'] },
+                    { type: 'text', content: ' the obstacles on the mountain ' },
+                    { type: 'word', content: 'landscape' },
+                    { type: 'text', content: '.' }
+                ]
+            },
+            {
+                id: 11,
+                parts: [
+                    { type: 'text', content: 'The tourists excitedly ' },
+                    { type: 'blank', correctInfinitive: 'approach', correctPast: 'were approaching',
+                      options: ['approach', 'avoid', 'surround', 'launch', 'receive'] },
+                    { type: 'text', content: ' the ancient ruins while the guide was telling stories.' }
+                ]
+            }
+        ];
+
+        function buildSentences() {
+            const container = document.getElementById('sentences-container');
+            container.innerHTML = '';
+
+            sentencesData.forEach(sentence => {
+                const block = document.createElement('div');
+                block.className = 'sentence-block';
+                block.id = 'block-' + sentence.id;
+
+                const numberDiv = document.createElement('div');
+                numberDiv.className = 'sentence-number';
+                numberDiv.textContent = 'Sentence ' + sentence.id;
+                block.appendChild(numberDiv);
+
+                const textDiv = document.createElement('div');
+                textDiv.className = 'sentence-text';
+
+                sentence.parts.forEach(part => {
+                    if (part.type === 'text') {
+                        const span = document.createElement('span');
+                        span.textContent = part.content;
+                        span.style.whiteSpace = 'pre-wrap';
+                        textDiv.appendChild(span);
+                    } else if (part.type === 'word') {
+                        const span = document.createElement('span');
+                        span.className = 'highlight-word';
+                        span.textContent = part.content;
+                        textDiv.appendChild(span);
+                    } else if (part.type === 'blank') {
+                        const wrapper = document.createElement('span');
+                        wrapper.className = 'blank-wrapper';
+
+                        const select = document.createElement('select');
+                        select.id = 'select-' + sentence.id;
+                        select.setAttribute('data-sentence-id', sentence.id);
+                        select.setAttribute('data-correct-infinitive', part.correctInfinitive);
+                        select.setAttribute('data-correct-past', part.correctPast);
+
+                        const defaultOption = document.createElement('option');
+                        defaultOption.value = '';
+                        defaultOption.textContent = '— choose —';
+                        defaultOption.disabled = true;
+                        defaultOption.selected = true;
+                        select.appendChild(defaultOption);
+
+                        const shuffledOptions = [...part.options].sort(() => Math.random() - 0.5);
+                        shuffledOptions.forEach(opt => {
+                            const option = document.createElement('option');
+                            option.value = opt;
+                            option.textContent = opt;
+                            select.appendChild(option);
+                        });
+
+                        wrapper.appendChild(select);
+
+                        const revealSpan = document.createElement('span');
+                        revealSpan.className = 'past-tense-reveal';
+                        revealSpan.id = 'reveal-' + sentence.id;
+                        wrapper.appendChild(revealSpan);
+
+                        textDiv.appendChild(wrapper);
+                    }
+                });
+
+                block.appendChild(textDiv);
+                container.appendChild(block);
+            });
+        }
+
+        function checkAnswers() {
+            let correctCount = 0;
+            const total = sentencesData.length;
+
+            sentencesData.forEach(sentence => {
+                const select = document.getElementById('select-' + sentence.id);
+                const revealSpan = document.getElementById('reveal-' + sentence.id);
+                const block = document.getElementById('block-' + sentence.id);
+                const correctInfinitive = select.getAttribute('data-correct-infinitive');
+                const correctPast = select.getAttribute('data-correct-past');
+                const selectedValue = select.value;
+
+                select.classList.remove('correct-select', 'incorrect-select');
+                revealSpan.classList.remove('visible', 'correct-reveal', 'incorrect-reveal');
+                block.classList.remove('correct-flash', 'incorrect-flash');
+
+                if (selectedValue === correctInfinitive) {
+                    correctCount++;
+                    select.classList.add('correct-select');
+                    revealSpan.classList.add('visible', 'correct-reveal');
+                    revealSpan.textContent = '✓ ' + correctPast;
+                    block.classList.add('correct-flash');
+                } else if (selectedValue === '') {
+                    select.classList.add('incorrect-select');
+                    revealSpan.classList.add('visible', 'incorrect-reveal');
+                    revealSpan.textContent = '✗ ' + correctPast;
+                    block.classList.add('incorrect-flash');
+                } else {
+                    select.classList.add('incorrect-select');
+                    revealSpan.classList.add('visible', 'incorrect-reveal');
+                    revealSpan.textContent = '✗ ' + correctPast;
+                    block.classList.add('incorrect-flash');
+                }
+            });
+
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const percentage = Math.round((correctCount / total) * 100);
+            if (correctCount === total) {
+                scoreDisplay.textContent = '🌟 Perfect! ' + correctCount + ' / ' + total + ' — Excellent command of past tenses!';
+                scoreDisplay.style.color = '#2d7a3f';
+            } else if (correctCount >= total * 0.7) {
+                scoreDisplay.textContent = '👍 Good job! ' + correctCount + ' / ' + total + ' (' + percentage + '%) — Review the highlighted forms.';
+                scoreDisplay.style.color = '#5c7a3f';
+            } else if (correctCount > 0) {
+                scoreDisplay.textContent = '📖 Keep practicing! ' + correctCount + ' / ' + total + ' (' + percentage + '%) — Study the correct past tense forms.';
+                scoreDisplay.style.color = '#8a6d3b';
+            } else {
+                scoreDisplay.textContent = '🤔 No answers selected yet. ' + correctCount + ' / ' + total + ' — Give it a try!';
+                scoreDisplay.style.color = '#b55a3a';
+            }
+        }
+
+        function showCorrectAnswers() {
+            sentencesData.forEach(sentence => {
+                const select = document.getElementById('select-' + sentence.id);
+                const revealSpan = document.getElementById('reveal-' + sentence.id);
+                const block = document.getElementById('block-' + sentence.id);
+                const correctInfinitive = select.getAttribute('data-correct-infinitive');
+                const correctPast = select.getAttribute('data-correct-past');
+
+                select.value = correctInfinitive;
+                select.classList.remove('incorrect-select');
+                select.classList.add('correct-select');
+                revealSpan.classList.remove('incorrect-reveal');
+                revealSpan.classList.add('visible', 'correct-reveal');
+                revealSpan.textContent = '✓ ' + correctPast;
+                block.classList.remove('incorrect-flash');
+                block.classList.add('correct-flash');
+            });
+
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            scoreDisplay.textContent = '📌 Correct answers are shown. You can still modify and check them.';
+            scoreDisplay.style.color = '#3f6b8c';
+        }
+
+        function resetExercise() {
+            sentencesData.forEach(sentence => {
+                const select = document.getElementById('select-' + sentence.id);
+                const revealSpan = document.getElementById('reveal-' + sentence.id);
+                const block = document.getElementById('block-' + sentence.id);
+                select.value = '';
+                select.classList.remove('correct-select', 'incorrect-select');
+                revealSpan.classList.remove('visible', 'correct-reveal', 'incorrect-reveal');
+                revealSpan.textContent = '';
+                block.classList.remove('correct-flash', 'incorrect-flash');
+            });
+
+            document.getElementById('scoreDisplay').textContent = '';
+            document.getElementById('scoreDisplay').style.color = '#3b5c3f';
+            buildSentences();
+            document.querySelector('.container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        document.addEventListener('DOMContentLoaded', buildSentences);
+    </script>
+</body>
+</html>
